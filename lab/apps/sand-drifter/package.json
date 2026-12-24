@@ -1,0 +1,12 @@
+{
+  "name": "lab-sand-drifter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite public --base /sand-drifter/",
+    "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "vite": "^7.3.7"
+  }
+}
