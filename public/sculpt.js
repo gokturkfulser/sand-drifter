@@ -306,13 +306,6 @@
     D = max(D, 2.86 + .1 * s - r); return D * .75;
   }
   // ── the crowd: hooded, wrapped, arms in the air
-  const dancer = v => (x, y, z) => {
-    const f = .02 * fold(y * 9 + x * 3, x * 7 + z * 5), sw = .06 * (v - 1); let b = cap(x, y, z, .11, .02, .02, .08, .8, 0, .075, .10); b = min(b, cap(x, y, z, -.12, .02, -.04 + sw, -.08, .8, 0, .075, .10)); D = b; M = 1;
-    let c = cap(x, y, z, 0, .55 + .1 * v, 0, sw, 1.32, 0, .25 - .03 * v, .17); c = smin(c, cap(x, y, z, -.17, 1.36, 0, .17, 1.36, 0, .085, .085), .08); U(c + f, v === 1 ? 6 : v === 2 ? 4 : 0);
-    const h = ell(x - sw, y - 1.62, z + .01, .125, .155, .14); U(smax(h + f * .3, -ell(x - sw, y - 1.61, z - .12, .08, .10, .09), .02), v === 1 ? 0 : 6); U(ell(x - sw, y - 1.61, z - .02, .09, .12, .09), 7); U(tor(x, (y - 1.44) * .9, z, .11, .06) * .9 + f * .4 + abs(z) * 0, 4);
-    const A = v === 2 ? [[1, .36, 1.72, .06, .30, 2.06, .10], [-1, .38, 1.12, .10, .22, .98, .26]] : v === 1 ? [[1, .30, 1.74, .0, .10, 2.04, .06], [-1, .30, 1.74, .0, .12, 2.02, .06]] : [[1, .34, 1.70, .05, .36, 2.10, .02], [-1, .36, 1.66, .05, .42, 2.02, .06]];
-    for (const [s, ex, ey, ez, hx, hy, hz] of A) { U(cap(x, y, z, s * .19, 1.37, 0, s * ex, ey, ez, .062, .05) + f * .3, v === 1 ? 6 : 0); U(cap(x, y, z, s * ex, ey, ez, s * hx, hy, hz, .046, .036), 1); U(ell(x - s * hx, y - hy - .06, z - hz, .035, .07, .03), 1); }
-    return D * .8; };
   // ── the colossus: a storm walker, metres at human scale; x to her left, z towards us
   const hose = (x, y, z, P, r) => { let d = 9; for (let i = 0; i < P.length - 1; i++) { const a = P[i], b = P[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2], L = hypot(dx, dy, dz), t = cl(((x - a[0]) * dx + (y - a[1]) * dy + (z - a[2]) * dz) / (L * L), 0, 1); d = smin(d, hypot(x - a[0] - dx * t, y - a[1] - dy * t, z - a[2] - dz * t) - r - r * .16 * sin((t * L + a[3]) * 6.283 / (r * 1.15)), r * .5); } return d; };
   const path = P => { let l = 0; return P.map((p, i) => { if (i) l += hypot(p[0] - P[i - 1][0], p[1] - P[i - 1][1], p[2] - P[i - 1][2]); return [...p, l]; }); };
@@ -374,7 +367,6 @@
       FING.forEach(([, , c, d, , r1], i) => U(ell(x - (c[0] * .22 + d[0] * .78), y - (c[1] * .22 + d[1] * .78) + .001, z - d[2] + r1 * .70, r1 * .78, .0082, .0030), 35)); }
     return D * .85; };
   const Sculpt = {
-    dancer: v => mesh(dancer(v), [-.55, -.08, -.42], [.55, 2.3, .46], .042),
     // kind: 'robot' | 'bedevi' | 'bocek'
     rider: (kind, fem) => {
       const side = s => [s > 0 ? [-.14, -.7, -.16] : [-.17, -.7, -.15], s > 0 ? [.2, .2, .15] : [.14, .15, .15]], LO = [-.15, -.97, -.15], HI = [.15, .15, .23], HL = [-.17, -.18, -.24], HH = [.17, .36, .18];
