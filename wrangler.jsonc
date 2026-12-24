@@ -1,0 +1,9 @@
+{
+  // Cloudflare Worker: yalnızca statik dosya sunar, Worker kodu yok. Adres: sand-drifter.gokturkfulser.com (custom domain, dashboard'dan).
+  "name": "gokturkfulser-sand-drifter",
+  "compatibility_date": "2026-10-24",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}

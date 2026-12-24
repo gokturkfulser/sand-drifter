@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sand Drifter</title>
+<meta name="description" content="Dev bir kum solucanının sırtında, müziğin ritmiyle drift. Tarayıcıda çalışan 3B çöl oyunu.">
+<meta property="og:title" content="Sand Drifter">
+<meta property="og:description" content="Dev bir kum solucanının sırtında, müziğin ritmiyle drift. Tarayıcıda çalışan 3B çöl oyunu.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sand-drifter.gokturkfulser.com/">
+<meta property="og:image" content="https://sand-drifter.gokturkfulser.com/kapak.jpg">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="c" aria-label="Sand Drifter oyun alanı"></canvas>
+
+<div id="hud" hidden>
+  <div id="song"><i></i><b class="d1"></b><b class="d2"></b></div>
+  <div id="score">0</div><div id="mult"></div><div id="gates"></div>
+  <div id="arrow"><svg viewBox="-17 -17 34 34"><path d="M0-14 12 10 0 4-12 10Z" fill="#f6e9d6"/></svg></div>
+  <div id="flash"></div><div id="pop"></div><div id="tip"></div>
+  <div id="amp"><b>NOS</b><i></i></div><div id="hk">E</div>
+  <div id="beat"><svg viewBox="-75 -58 150 104" aria-hidden="true">
+    <circle id="ring" r="30" fill="none" stroke="#f6e9d6" stroke-width="2"/><circle id="core" r="11" fill="#ff5a1f"/>
+    <g id="arr" fill="#f6e9d6"><path d="M0-52 8-41H-8Z"/><path d="M-62 0-51-8V8Z"/><path d="M62 0 51-8V8Z"/><path d="M0 46 8 35H-8Z"/></g>
+  </svg></div>
+</div>
+
+<section id="title" class="screen">
+  <h1 id="logo">SAND<br>DRIFTER</h1>
+  <div class="row">
+    <button id="go" disabled>Yükleniyor</button>
+    <button id="raveB" class="gfx2" disabled>Rave</button>
+    <button class="gfx" disabled>Grafik: Yüksek</button>
+    <dl class="keys">
+      <div><dt>W A D</dt><dd>hızlan, dön</dd></div>
+      <div><dt>S</dt><dd>dal, bırakınca fırla</dd></div>
+      <div><dt>BOŞLUK</dt><dd>drift</dd></div>
+      <div><dt>E</dt><dd>direğe halat at, savrul</dd></div>
+      <div><dt>SHIFT / Q</dt><dd>NOS yak, uç</dd></div>
+      <div><dt>← ↑ ↓ →</dt><dd>vuruşta yat, asıl</dd></div>
+      <div><dt>P / M</dt><dd>duraklat / ses</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="select" class="screen" hidden>
+  <h2>Sürücünü seç</h2>
+  <div class="pick" role="radiogroup" aria-label="Tarz"><label><input type="radio" name="kind" value="robot" id="kr"><span>Robotik</span></label><label><input type="radio" name="kind" value="bedevi" id="kb"><span>Bedevi</span></label><label><input type="radio" name="kind" value="bocek" id="kh"><span>Hamam böceği</span></label></div>
+  <div class="pick" id="sexes" role="radiogroup" aria-label="Cinsiyet"><label><input type="radio" name="sex" value="K" id="sk"><span>Kadın</span></label><label><input type="radio" name="sex" value="E" id="se"><span>Erkek</span></label></div>
+  <p id="who"></p>
+  <button id="ride">Yola çık</button>
+</section>
+
+<section id="rave" class="screen" hidden>
+  <h2>Rave</h2>
+  <p>Şarkılarını ekle, istediğini çal. O dans eder, solucan kendi gider.</p>
+  <ol id="songs"></ol>
+  <div class="row"><label class="btn"><input id="files" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" multiple><span>Şarkı ekle</span></label><button id="rgo">Başlat</button><button id="rback" class="gfx2">Geri</button></div>
+</section>
+<div id="rbar" hidden>
+  <button id="rprev" aria-label="Önceki şarkı"><svg viewBox="0 0 24 24"><path d="M6 5h2.6v14H6zM20 5v14L9.6 12z"/></svg></button><button id="rplay" aria-label="Duraklat"><svg viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button><button id="rnext" aria-label="Sonraki şarkı"><svg viewBox="0 0 24 24"><path d="M4 5v14l10.400-7zM15.400 5H18v14h-2.600z"/></svg></button>
+  <div id="rsong"><b id="rname"></b><input id="rseek" type="range" min="0" max="1000" value="0" aria-label="Şarkıda ilerle"></div><button id="rlist">Şarkılar</button><button id="rexit">Çık</button>
+</div>
+<section id="end" class="screen" hidden>
+  <div id="total">0</div><p id="stats"></p>
+  <div class="row"><button id="again">Tekrar sür</button><button id="swap" class="gfx2">Sürücü değiştir</button><button id="raveB2" class="gfx2">Rave</button></div>
+</section>
+<section id="pause" class="screen" hidden><h1>DUR</h1><div class="row"><button id="resume">Devam et</button><button class="gfx">Grafik: Yüksek</button></div></section>
+
+<div id="touch">
+  <button data-p="0">Asıl</button><button data-p="1">Sola</button><button data-k="KeyS">Dal</button><button data-k="KeyE">Halat</button>
+  <button data-p="2">Sağa</button><button data-p="3">Çök</button><button data-k="Space">Drift</button><button data-k="KeyQ" class="nos">NOS</button>
+</div>
+<div id="bars" hidden><span id="skip">Geçmek için bir tuşa bas</span></div>
+<div id="fps" hidden></div><div id="err" hidden></div>
+<script src="./yukleme.js"></script>
+<script src="./voice.js"></script>
+<script src="./music.js"></script>
+<script src="./sculpt.js"></script>
+<script src="./colossus.js"></script>
+<script src="./rave.js"></script>
+<script type="module" src="./oyun.js"></script>
+</body>
+</html>
